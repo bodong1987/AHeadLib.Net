@@ -6,6 +6,7 @@
   "InputFile": "输入文件:",
   "OutputDirectory": "输出目录:",
   "Browse": "浏览...",
+  "BundleOriginalLibrary": "将原始 DLL 复制为 .dll.bak，并由代理 DLL 从同目录加载",
   "Generate": "生成",
   "Exit": "退出",
   "Log": "日志",
@@ -17,6 +18,7 @@
   "FailedGetExportTable": "读取导出表失败。",
   "SkipSymbol": "跳过符号: {0}",
   "ExportCount": "找到 {0} 个导出符号。",
+  "CopiedOriginalLibrary": "已将原始库复制到 {0}",
   "WriteFinished": "写入完成。",
   "GenerateFailed": "生成失败: {0}",
   "ErrorTitle": "AHeadLib.Net"

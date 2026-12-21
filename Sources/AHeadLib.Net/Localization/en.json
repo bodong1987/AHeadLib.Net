@@ -6,6 +6,7 @@
   "InputFile": "Input File:",
   "OutputDirectory": "Output Directory:",
   "Browse": "Browse...",
+  "BundleOriginalLibrary": "Bundle original DLL as .dll.bak and load it from the proxy directory",
   "Generate": "Generate",
   "Exit": "Exit",
   "Log": "Log",
@@ -17,6 +18,7 @@
   "FailedGetExportTable": "Failed to read the export table.",
   "SkipSymbol": "Skip symbol: {0}",
   "ExportCount": "Found {0} export symbol(s).",
+  "CopiedOriginalLibrary": "Copied original library to {0}",
   "WriteFinished": "Write finished.",
   "GenerateFailed": "Generate failed: {0}",
   "ErrorTitle": "AHeadLib.Net"

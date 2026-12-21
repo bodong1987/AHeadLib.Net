@@ -29,6 +29,7 @@
             this.labelOutputDirectory = new System.Windows.Forms.Label();
             this.textBoxOutputDirectory = new System.Windows.Forms.TextBox();
             this.buttonBrowseOutput = new System.Windows.Forms.Button();
+            this.checkBoxBundleOriginalLibrary = new System.Windows.Forms.CheckBox();
             this.groupBoxLog = new System.Windows.Forms.GroupBox();
             this.textBoxLog = new System.Windows.Forms.TextBox();
             this.panelFooter = new System.Windows.Forms.Panel();
@@ -86,19 +87,22 @@
             this.tableLayoutMain.Controls.Add(this.labelOutputDirectory, 0, 1);
             this.tableLayoutMain.Controls.Add(this.textBoxOutputDirectory, 1, 1);
             this.tableLayoutMain.Controls.Add(this.buttonBrowseOutput, 2, 1);
-            this.tableLayoutMain.Controls.Add(this.groupBoxLog, 0, 2);
-            this.tableLayoutMain.Controls.Add(this.panelFooter, 0, 3);
+            this.tableLayoutMain.Controls.Add(this.checkBoxBundleOriginalLibrary, 0, 2);
+            this.tableLayoutMain.Controls.Add(this.groupBoxLog, 0, 3);
+            this.tableLayoutMain.Controls.Add(this.panelFooter, 0, 4);
             this.tableLayoutMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutMain.Location = new System.Drawing.Point(0, 24);
             this.tableLayoutMain.Name = "tableLayoutMain";
             this.tableLayoutMain.Padding = new System.Windows.Forms.Padding(12, 10, 12, 10);
-            this.tableLayoutMain.RowCount = 4;
+            this.tableLayoutMain.RowCount = 5;
+            this.tableLayoutMain.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutMain.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutMain.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutMain.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutMain.Size = new System.Drawing.Size(920, 516);
             this.tableLayoutMain.TabIndex = 1;
+            this.tableLayoutMain.SetColumnSpan(this.checkBoxBundleOriginalLibrary, 3);
             this.tableLayoutMain.SetColumnSpan(this.groupBoxLog, 3);
             this.tableLayoutMain.SetColumnSpan(this.panelFooter, 3);
             //
@@ -170,6 +174,20 @@
             this.buttonBrowseOutput.UseVisualStyleBackColor = true;
             this.buttonBrowseOutput.Click += new System.EventHandler(this.buttonBrowseOutput_Click);
             //
+            // checkBoxBundleOriginalLibrary
+            //
+            this.checkBoxBundleOriginalLibrary.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.checkBoxBundleOriginalLibrary.AutoSize = true;
+            this.checkBoxBundleOriginalLibrary.Checked = true;
+            this.checkBoxBundleOriginalLibrary.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.checkBoxBundleOriginalLibrary.Location = new System.Drawing.Point(15, 86);
+            this.checkBoxBundleOriginalLibrary.Margin = new System.Windows.Forms.Padding(3, 4, 3, 8);
+            this.checkBoxBundleOriginalLibrary.Name = "checkBoxBundleOriginalLibrary";
+            this.checkBoxBundleOriginalLibrary.Size = new System.Drawing.Size(430, 19);
+            this.checkBoxBundleOriginalLibrary.TabIndex = 6;
+            this.checkBoxBundleOriginalLibrary.Text = "Bundle original DLL as .dll.bak and load it from the proxy directory";
+            this.checkBoxBundleOriginalLibrary.UseVisualStyleBackColor = true;
+            //
             // groupBoxLog
             //
             this.groupBoxLog.Controls.Add(this.textBoxLog);
@@ -179,7 +197,7 @@
             this.groupBoxLog.Name = "groupBoxLog";
             this.groupBoxLog.Padding = new System.Windows.Forms.Padding(8);
             this.groupBoxLog.Size = new System.Drawing.Size(890, 365);
-            this.groupBoxLog.TabIndex = 6;
+            this.groupBoxLog.TabIndex = 7;
             this.groupBoxLog.TabStop = false;
             this.groupBoxLog.Text = "Log";
             //
@@ -205,7 +223,7 @@
             this.panelFooter.Location = new System.Drawing.Point(15, 465);
             this.panelFooter.Name = "panelFooter";
             this.panelFooter.Size = new System.Drawing.Size(890, 38);
-            this.panelFooter.TabIndex = 7;
+            this.panelFooter.TabIndex = 8;
             //
             // linkLabelProject
             //
@@ -254,7 +272,7 @@
             this.MinimumSize = new System.Drawing.Size(760, 460);
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "AHeadLib.Net v1.3.0.0";
+            this.Text = "AHeadLib.Net v1.3.1.0";
             this.menuStripMain.ResumeLayout(false);
             this.menuStripMain.PerformLayout();
             this.tableLayoutMain.ResumeLayout(false);
@@ -280,6 +298,7 @@
         private System.Windows.Forms.Label labelOutputDirectory;
         private System.Windows.Forms.TextBox textBoxOutputDirectory;
         private System.Windows.Forms.Button buttonBrowseOutput;
+        private System.Windows.Forms.CheckBox checkBoxBundleOriginalLibrary;
         private System.Windows.Forms.GroupBox groupBoxLog;
         private System.Windows.Forms.TextBox textBoxLog;
         private System.Windows.Forms.Panel panelFooter;

@@ -19,13 +19,7 @@ void GetOriginalLibraryPath(TCHAR* bufferPtr, int bufferLength, const TCHAR* lib
     assert(bufferPtr != nullptr);
     assert(libName != nullptr);
 
-    // By default, the path of the original Library is considered to be the system directory. 
-    // If you need another path, be sure to modify the code here and replace it with the correct location.
-    #pragma message(MESSAGE_RAISE_LOCATION "If you need to adjust the absolute path of the original library file, please modify this.") // NOLINT(clang-diagnostic-#pragma-messages)
-
-    GetSystemDirectory(bufferPtr, bufferLength);
-    lstrcat(bufferPtr, TEXT("\\"));
-    lstrcat(bufferPtr, libName);
+    // ${ORIGINAL_LIBRARY_PATH}
 }
 
 

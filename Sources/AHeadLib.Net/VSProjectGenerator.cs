@@ -12,14 +12,20 @@ public class VsProjectGenerator
     public readonly string Directory;
     public readonly string Name;
     public readonly IEnumerable<string> Methods;
+    public readonly string OriginalLibraryPath;
+    public readonly bool BundleOriginalLibrary;
 
     // ReSharper disable once ConvertToPrimaryConstructor
-    public VsProjectGenerator(string directory, string name, IEnumerable<string> methods)
+    public VsProjectGenerator(string directory, string name, IEnumerable<string> methods, string originalLibraryPath, bool bundleOriginalLibrary)
     {
         Directory = directory;
         Name = name;
         Methods = methods;
+        OriginalLibraryPath = originalLibraryPath;
+        BundleOriginalLibrary = bundleOriginalLibrary;
     }
+
+    public string BundledLibraryFileName => Name + ".bak";
 
     public void Write()
     {
@@ -28,6 +34,7 @@ public class VsProjectGenerator
         WriteCommonFiles();
         WriteAsm();
         WriteCppProject();
+        WriteOriginalLibrary();
     }
 
     #region C++ Libs
@@ -39,7 +46,7 @@ public class VsProjectGenerator
         WriteCommonUtilFile(Path.Combine(Directory, "Utils/MemoryPatchConfig.cpp"), Properties.Resources.MemoryPatchConfig_cpp);
 
         WriteCommonUtilFile(Path.Combine(Directory, "GeneratedFiles/BuiltinImplementations.cpp"), Properties.Resources.BuiltinImplementations);
-        WriteCommonUtilFile(Path.Combine(Directory, "UserFiles/UserImplementations.cpp"), Properties.Resources.UserImplementations);
+        WriteUserImplementations();
     }
     #endregion
 
@@ -148,6 +155,28 @@ public class VsProjectGenerator
         writer.Save();
     }
 
+    private void WriteProjectFile(string name, byte[] bytes)
+    {
+        var writer = new CodeWriter(name);
+
+        var codes = Encoding.UTF8.GetString(bytes);
+        codes = codes.Replace("${POST_BUILD_EVENTS}", BundleOriginalLibrary ? BundledLibraryPostBuildEvents : string.Empty);
+        codes = codes.Replace("${LIB_NAME}", Path.GetFileNameWithoutExtension(Name));
+
+        writer.Write(codes);
+        writer.Save();
+    }
+
+    private const string BundledLibraryPostBuildEvents =
+        "<ItemGroup>\r\n" +
+        "        <None Include=\"${LIB_NAME}.dll.bak\" />\r\n" +
+        "    </ItemGroup>\r\n" +
+        "    <ItemDefinitionGroup>\r\n" +
+        "        <PostBuildEvent>\r\n" +
+        "            <Command>copy /Y \"$(ProjectDir)${LIB_NAME}.dll.bak\" \"$(OutDir)${LIB_NAME}.dll.bak\"</Command>\r\n" +
+        "        </PostBuildEvent>\r\n" +
+        "    </ItemDefinitionGroup>";
+
     private void WriteTextCodeFile(string name, string text)
     {
         var writer = new CodeWriter(name);
@@ -166,6 +195,57 @@ public class VsProjectGenerator
         writer.Save();
     }
 
+    private void WriteUserImplementations()
+    {
+        var text = Properties.Resources.UserImplementations;
+        text = text.Replace("// ${ORIGINAL_LIBRARY_PATH}", BundleOriginalLibrary
+            ? BundledLibraryPathCode
+            : SystemLibraryPathCode);
+
+        WriteCommonUtilFile(Path.Combine(Directory, "UserFiles/UserImplementations.cpp"), text);
+    }
+
+    private void WriteOriginalLibrary()
+    {
+        if (!BundleOriginalLibrary)
+        {
+            return;
+        }
+
+        if (string.IsNullOrEmpty(OriginalLibraryPath) || !File.Exists(OriginalLibraryPath))
+        {
+            throw new FileNotFoundException("Original library was not found.", OriginalLibraryPath);
+        }
+
+        var targetPath = Path.Combine(Directory, BundledLibraryFileName);
+        File.Copy(OriginalLibraryPath, targetPath, true);
+    }
+
+    private const string SystemLibraryPathCode =
+        "    // By default, the path of the original Library is considered to be the system directory.\r\n" +
+        "    // If you need another path, be sure to modify the code here and replace it with the correct location.\r\n" +
+        "    #pragma message(MESSAGE_RAISE_LOCATION \"If you need to adjust the absolute path of the original library file, please modify this.\") // NOLINT(clang-diagnostic-#pragma-messages)\r\n" +
+        "\r\n" +
+        "    GetSystemDirectory(bufferPtr, bufferLength);\r\n" +
+        "    lstrcat(bufferPtr, TEXT(\"\\\\\"));\r\n" +
+        "    lstrcat(bufferPtr, libName);";
+
+    private const string BundledLibraryPathCode =
+        "    // Load the renamed original library from the same directory as this proxy DLL.\r\n" +
+        "    #pragma message(MESSAGE_RAISE_LOCATION \"This project loads the bundled original library from the proxy DLL directory.\") // NOLINT(clang-diagnostic-#pragma-messages)\r\n" +
+        "\r\n" +
+        "    HMODULE module = nullptr;\r\n" +
+        "    GetModuleHandleEx(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,\r\n" +
+        "        reinterpret_cast<LPCTSTR>(&GetOriginalLibraryPath), &module);\r\n" +
+        "    GetModuleFileName(module, bufferPtr, bufferLength);\r\n" +
+        "    TCHAR* slash = _tcsrchr(bufferPtr, TEXT('\\\\'));\r\n" +
+        "    if (slash != nullptr)\r\n" +
+        "    {\r\n" +
+        "        *(slash + 1) = 0;\r\n" +
+        "    }\r\n" +
+        "    lstrcat(bufferPtr, libName);\r\n" +
+        "    lstrcat(bufferPtr, TEXT(\".bak\"));";
+
     private void WriteCommonFiles()
     {
         WriteTextCodeFile(Path.Combine(Directory, "Resources/resource.h"), Properties.Resources.resource);
@@ -177,7 +257,7 @@ public class VsProjectGenerator
     #region Projects
     private void WriteCppProject()
     {
-        WriteBinaryCodeFile(Path.Combine(Directory, Path.GetFileNameWithoutExtension(Name) + ".vcxproj"), Properties.Resources.vcxprojTemplate);
+        WriteProjectFile(Path.Combine(Directory, Path.GetFileNameWithoutExtension(Name) + ".vcxproj"), Properties.Resources.vcxprojTemplate);
         WriteBinaryCodeFile(Path.Combine(Directory, Path.GetFileNameWithoutExtension(Name) + ".vcxproj.filters"), Properties.Resources.vcxprojTemplate_filters);
         WriteBinaryCodeFile(Path.Combine(Directory, Path.GetFileNameWithoutExtension(Name) + ".sln"), Properties.Resources.solution);
     }

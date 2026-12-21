@@ -11,7 +11,7 @@ namespace AHeadLib.Net
     public partial class MainForm : Form
     {
         private const string ProjectUrl = "https://github.com/bodong1987/AHeadLib.Net";
-        private string _fileVersion = "1.3.0.0";
+        private string _fileVersion = "1.3.1.0";
 
         public MainForm()
         {
@@ -91,6 +91,7 @@ namespace AHeadLib.Net
 
             labelInputFile.Text = LocalizationManager.T("InputFile");
             labelOutputDirectory.Text = LocalizationManager.T("OutputDirectory");
+            checkBoxBundleOriginalLibrary.Text = LocalizationManager.T("BundleOriginalLibrary");
             buttonBrowseInput.Text = LocalizationManager.T("Browse");
             buttonBrowseOutput.Text = LocalizationManager.T("Browse");
             groupBoxLog.Text = LocalizationManager.T("Log");
@@ -208,8 +209,18 @@ namespace AHeadLib.Net
 
                 Log(LocalizationManager.T("ExportCount", names.Count));
 
-                var generator = new VsProjectGenerator(textBoxOutputDirectory.Text, Path.GetFileName(textBoxInputFile.Text), names);
+                var generator = new VsProjectGenerator(
+                    textBoxOutputDirectory.Text,
+                    Path.GetFileName(textBoxInputFile.Text),
+                    names,
+                    textBoxInputFile.Text,
+                    checkBoxBundleOriginalLibrary.Checked);
                 generator.Write();
+
+                if (checkBoxBundleOriginalLibrary.Checked)
+                {
+                    Log(LocalizationManager.T("CopiedOriginalLibrary", generator.BundledLibraryFileName));
+                }
 
                 Log(LocalizationManager.T("WriteFinished"));
             }

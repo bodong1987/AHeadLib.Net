@@ -172,4 +172,5 @@
     <ImportGroup Label="ExtensionTargets">
         <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
     </ImportGroup>
+    ${POST_BUILD_EVENTS}
 </Project>

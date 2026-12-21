@@ -26,12 +26,14 @@ The UI supports English and Chinese. On first launch it follows the current syst
 # How to Use 如何使用
 Open the tool and select the dll you want to disguise in the first line.
 The second line selects a directory. Then click Generate, it will generate a complete Visual Studio 2022 C++ project for you. If nothing unexpected happens, open the corresponding sln and you can compile it.  
+By default the tool also copies the original DLL into the output directory as `${LIB_NAME}.dll.bak`. The generated proxy loads that renamed file from its own directory, so you can send both files together. Uncheck the bundle option if you want the proxy to keep loading the original DLL from the system directory.  
 If you want to obtain other versions of the project, you can refer to the corresponding configuration and create a new project, or you can directly modify the vcxproj file to achieve your goal.   
 
 ---  
   
 打开工具，在第一行选择你要伪装的dll。
 第二行选择一个目录。然后点击Generate，它会为你生成一个完整的Visual Studio 2022 C++项目。如果不出意外，打开对应的sln就可以编译了。  
+默认还会把原始 DLL 复制到输出目录，并改名为 `${LIB_NAME}.dll.bak`。生成的代理 DLL 会从自身所在目录加载这份改名后的原始库，这样可以把两个文件一起发给别人。如果不勾选该选项，代理 DLL 仍会从系统目录加载原始库。  
 如果你希望获取其它版本的项目，可以参考对应的配置，新建一个项目，也可以直接修改vcxproj文件达到目的。  
 
 # Custom Process 自定义处理
