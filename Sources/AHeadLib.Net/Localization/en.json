@@ -1,0 +1,23 @@
+{
+  "WindowTitleFormat": "AHeadLib.Net v{0}",
+  "MenuLanguage": "Language",
+  "LanguageEnglish": "English",
+  "LanguageChinese": "中文",
+  "InputFile": "Input File:",
+  "OutputDirectory": "Output Directory:",
+  "Browse": "Browse...",
+  "Generate": "Generate",
+  "Exit": "Exit",
+  "Log": "Log",
+  "SelectDllTitle": "Select a DLL file",
+  "SelectFolderTitle": "Select the export folder",
+  "DllFilter": "DLL files (*.dll)|*.dll|All files (*.*)|*.*",
+  "InputFileMissing": "The input file does not exist.",
+  "OutputDirectoryMissing": "The output directory does not exist.",
+  "FailedGetExportTable": "Failed to read the export table.",
+  "SkipSymbol": "Skip symbol: {0}",
+  "ExportCount": "Found {0} export symbol(s).",
+  "WriteFinished": "Write finished.",
+  "GenerateFailed": "Generate failed: {0}",
+  "ErrorTitle": "AHeadLib.Net"
+}

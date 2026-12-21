@@ -1,0 +1,23 @@
+{
+  "WindowTitleFormat": "AHeadLib.Net v{0}",
+  "MenuLanguage": "语言",
+  "LanguageEnglish": "English",
+  "LanguageChinese": "中文",
+  "InputFile": "输入文件:",
+  "OutputDirectory": "输出目录:",
+  "Browse": "浏览...",
+  "Generate": "生成",
+  "Exit": "退出",
+  "Log": "日志",
+  "SelectDllTitle": "选择 DLL 文件",
+  "SelectFolderTitle": "选择导出目录",
+  "DllFilter": "DLL 文件 (*.dll)|*.dll|所有文件 (*.*)|*.*",
+  "InputFileMissing": "输入文件不存在。",
+  "OutputDirectoryMissing": "输出目录不存在。",
+  "FailedGetExportTable": "读取导出表失败。",
+  "SkipSymbol": "跳过符号: {0}",
+  "ExportCount": "找到 {0} 个导出符号。",
+  "WriteFinished": "写入完成。",
+  "GenerateFailed": "生成失败: {0}",
+  "ErrorTitle": "AHeadLib.Net"
+}
