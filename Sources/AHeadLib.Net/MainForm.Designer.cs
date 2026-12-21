@@ -1,16 +1,9 @@
 ﻿namespace AHeadLib.Net
 {
-    partial class MainFrom
+    partial class MainForm
     {
-        /// <summary>
-        /// 必需的设计器变量。
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// 清理所有正在使用的资源。
-        /// </summary>
-        /// <param name="disposing">如果应释放托管资源，为 true；否则为 false。</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,271 +13,278 @@
             base.Dispose(disposing);
         }
 
-        #region Windows 窗体设计器生成的代码
+        #region Windows Form Designer generated code
 
-        /// <summary>
-        /// 设计器支持所需的方法 - 不要修改
-        /// 使用代码编辑器修改此方法的内容。
-        /// </summary>
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainFrom));
-            this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
-            this.hyperlinkLabelControl_Project = new DevExpress.XtraEditors.HyperlinkLabelControl();
-            this.simpleButton_Exit = new DevExpress.XtraEditors.SimpleButton();
-            this.simpleButton_Generate = new DevExpress.XtraEditors.SimpleButton();
-            this.memoEdit_Log = new DevExpress.XtraEditors.MemoEdit();
-            this.buttonEdit_OutputDirectory = new DevExpress.XtraEditors.ButtonEdit();
-            this.buttonEdit_InputFile = new DevExpress.XtraEditors.ButtonEdit();
-            this.Root = new DevExpress.XtraLayout.LayoutControlGroup();
-            this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.layoutControlItem2 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.layoutControlItem3 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.layoutControlItem4 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.layoutControlItem5 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.emptySpaceItem1 = new DevExpress.XtraLayout.EmptySpaceItem();
-            this.emptySpaceItem2 = new DevExpress.XtraLayout.EmptySpaceItem();
-            this.layoutControlItem6 = new DevExpress.XtraLayout.LayoutControlItem();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControl1)).BeginInit();
-            this.layoutControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.memoEdit_Log.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.buttonEdit_OutputDirectory.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.buttonEdit_InputFile.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Root)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem5)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem6)).BeginInit();
+            this.menuStripMain = new System.Windows.Forms.MenuStrip();
+            this.menuLanguage = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuLanguageEnglish = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuLanguageChinese = new System.Windows.Forms.ToolStripMenuItem();
+            this.tableLayoutMain = new System.Windows.Forms.TableLayoutPanel();
+            this.labelInputFile = new System.Windows.Forms.Label();
+            this.textBoxInputFile = new System.Windows.Forms.TextBox();
+            this.buttonBrowseInput = new System.Windows.Forms.Button();
+            this.labelOutputDirectory = new System.Windows.Forms.Label();
+            this.textBoxOutputDirectory = new System.Windows.Forms.TextBox();
+            this.buttonBrowseOutput = new System.Windows.Forms.Button();
+            this.groupBoxLog = new System.Windows.Forms.GroupBox();
+            this.textBoxLog = new System.Windows.Forms.TextBox();
+            this.panelFooter = new System.Windows.Forms.Panel();
+            this.linkLabelProject = new System.Windows.Forms.LinkLabel();
+            this.buttonGenerate = new System.Windows.Forms.Button();
+            this.buttonExit = new System.Windows.Forms.Button();
+            this.menuStripMain.SuspendLayout();
+            this.tableLayoutMain.SuspendLayout();
+            this.groupBoxLog.SuspendLayout();
+            this.panelFooter.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // layoutControl1
-            // 
-            this.layoutControl1.Controls.Add(this.hyperlinkLabelControl_Project);
-            this.layoutControl1.Controls.Add(this.simpleButton_Exit);
-            this.layoutControl1.Controls.Add(this.simpleButton_Generate);
-            this.layoutControl1.Controls.Add(this.memoEdit_Log);
-            this.layoutControl1.Controls.Add(this.buttonEdit_OutputDirectory);
-            this.layoutControl1.Controls.Add(this.buttonEdit_InputFile);
-            this.layoutControl1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.layoutControl1.Location = new System.Drawing.Point(0, 0);
-            this.layoutControl1.Name = "layoutControl1";
-            this.layoutControl1.OptionsPrint.AppearanceGroupCaption.BackColor = System.Drawing.Color.LightGray;
-            this.layoutControl1.OptionsPrint.AppearanceGroupCaption.Font = new System.Drawing.Font("Tahoma", 10.25F);
-            this.layoutControl1.OptionsPrint.AppearanceGroupCaption.Options.UseBackColor = true;
-            this.layoutControl1.OptionsPrint.AppearanceGroupCaption.Options.UseFont = true;
-            this.layoutControl1.OptionsPrint.AppearanceGroupCaption.Options.UseTextOptions = true;
-            this.layoutControl1.OptionsPrint.AppearanceGroupCaption.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.layoutControl1.OptionsPrint.AppearanceGroupCaption.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
-            this.layoutControl1.Root = this.Root;
-            this.layoutControl1.Size = new System.Drawing.Size(1266, 486);
-            this.layoutControl1.TabIndex = 0;
-            this.layoutControl1.Text = "layoutControl1";
-            // 
-            // hyperlinkLabelControl_Project
-            // 
-            this.hyperlinkLabelControl_Project.Location = new System.Drawing.Point(12, 442);
-            this.hyperlinkLabelControl_Project.Name = "hyperlinkLabelControl_Project";
-            this.hyperlinkLabelControl_Project.Size = new System.Drawing.Size(378, 25);
-            this.hyperlinkLabelControl_Project.StyleController = this.layoutControl1;
-            this.hyperlinkLabelControl_Project.TabIndex = 9;
-            this.hyperlinkLabelControl_Project.Text = "https://github.com/bodong1987/AHeadLib.Net";
-            this.hyperlinkLabelControl_Project.HyperlinkClick += new DevExpress.Utils.HyperlinkClickEventHandler(this.hyperlinkLabelControl_Project_HyperlinkClick);
-            // 
-            // simpleButton_Exit
-            // 
-            this.simpleButton_Exit.Location = new System.Drawing.Point(1092, 442);
-            this.simpleButton_Exit.Margin = new System.Windows.Forms.Padding(4);
-            this.simpleButton_Exit.Name = "simpleButton_Exit";
-            this.simpleButton_Exit.Size = new System.Drawing.Size(162, 32);
-            this.simpleButton_Exit.StyleController = this.layoutControl1;
-            this.simpleButton_Exit.TabIndex = 8;
-            this.simpleButton_Exit.Text = "Exit";
-            this.simpleButton_Exit.Click += new System.EventHandler(this.simpleButton_Exit_Click);
-            // 
-            // simpleButton_Generate
-            // 
-            this.simpleButton_Generate.Enabled = false;
-            this.simpleButton_Generate.Location = new System.Drawing.Point(933, 442);
-            this.simpleButton_Generate.Margin = new System.Windows.Forms.Padding(4);
-            this.simpleButton_Generate.Name = "simpleButton_Generate";
-            this.simpleButton_Generate.Size = new System.Drawing.Size(143, 32);
-            this.simpleButton_Generate.StyleController = this.layoutControl1;
-            this.simpleButton_Generate.TabIndex = 7;
-            this.simpleButton_Generate.Text = "Generate";
-            this.simpleButton_Generate.Click += new System.EventHandler(this.simpleButton_Generate_Click);
-            // 
-            // memoEdit_Log
-            // 
-            this.memoEdit_Log.Location = new System.Drawing.Point(12, 84);
-            this.memoEdit_Log.Margin = new System.Windows.Forms.Padding(4);
-            this.memoEdit_Log.Name = "memoEdit_Log";
-            this.memoEdit_Log.Size = new System.Drawing.Size(1242, 354);
-            this.memoEdit_Log.StyleController = this.layoutControl1;
-            this.memoEdit_Log.TabIndex = 6;
-            // 
-            // buttonEdit_OutputDirectory
-            // 
-            this.buttonEdit_OutputDirectory.Location = new System.Drawing.Point(162, 48);
-            this.buttonEdit_OutputDirectory.Name = "buttonEdit_OutputDirectory";
-            this.buttonEdit_OutputDirectory.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton()});
-            this.buttonEdit_OutputDirectory.Size = new System.Drawing.Size(1092, 32);
-            this.buttonEdit_OutputDirectory.StyleController = this.layoutControl1;
-            this.buttonEdit_OutputDirectory.TabIndex = 5;
-            this.buttonEdit_OutputDirectory.ButtonClick += new DevExpress.XtraEditors.Controls.ButtonPressedEventHandler(this.buttonEdit_OutputDirectory_ButtonClick);
-            this.buttonEdit_OutputDirectory.EditValueChanged += new System.EventHandler(this.buttonEdit_OutputDirectory_EditValueChanged);
-            // 
-            // buttonEdit_InputFile
-            // 
-            this.buttonEdit_InputFile.Location = new System.Drawing.Point(162, 12);
-            this.buttonEdit_InputFile.Name = "buttonEdit_InputFile";
-            this.buttonEdit_InputFile.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton()});
-            this.buttonEdit_InputFile.Size = new System.Drawing.Size(1092, 32);
-            this.buttonEdit_InputFile.StyleController = this.layoutControl1;
-            this.buttonEdit_InputFile.TabIndex = 4;
-            this.buttonEdit_InputFile.ButtonClick += new DevExpress.XtraEditors.Controls.ButtonPressedEventHandler(this.buttonEdit_InputFile_ButtonClick);
-            this.buttonEdit_InputFile.EditValueChanged += new System.EventHandler(this.buttonEdit_InputFile_EditValueChanged);
-            // 
-            // Root
-            // 
-            this.Root.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
-            this.Root.GroupBordersVisible = false;
-            this.Root.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] {
-            this.layoutControlItem1,
-            this.layoutControlItem2,
-            this.layoutControlItem3,
-            this.layoutControlItem4,
-            this.layoutControlItem5,
-            this.emptySpaceItem1,
-            this.emptySpaceItem2,
-            this.layoutControlItem6});
-            this.Root.Name = "Root";
-            this.Root.Size = new System.Drawing.Size(1266, 486);
-            this.Root.TextVisible = false;
-            // 
-            // layoutControlItem1
-            // 
-            this.layoutControlItem1.Control = this.buttonEdit_InputFile;
-            this.layoutControlItem1.Location = new System.Drawing.Point(0, 0);
-            this.layoutControlItem1.Name = "layoutControlItem1";
-            this.layoutControlItem1.Size = new System.Drawing.Size(1246, 36);
-            this.layoutControlItem1.Text = "Input File:";
-            this.layoutControlItem1.TextSize = new System.Drawing.Size(138, 25);
-            // 
-            // layoutControlItem2
-            // 
-            this.layoutControlItem2.Control = this.buttonEdit_OutputDirectory;
-            this.layoutControlItem2.Location = new System.Drawing.Point(0, 36);
-            this.layoutControlItem2.Name = "layoutControlItem2";
-            this.layoutControlItem2.Size = new System.Drawing.Size(1246, 36);
-            this.layoutControlItem2.Text = "Output Directory:";
-            this.layoutControlItem2.TextSize = new System.Drawing.Size(138, 25);
-            // 
-            // layoutControlItem3
-            // 
-            this.layoutControlItem3.Control = this.memoEdit_Log;
-            this.layoutControlItem3.Location = new System.Drawing.Point(0, 72);
-            this.layoutControlItem3.Name = "layoutControlItem3";
-            this.layoutControlItem3.Size = new System.Drawing.Size(1246, 358);
-            this.layoutControlItem3.TextSize = new System.Drawing.Size(0, 0);
-            this.layoutControlItem3.TextVisible = false;
-            // 
-            // layoutControlItem4
-            // 
-            this.layoutControlItem4.Control = this.simpleButton_Generate;
-            this.layoutControlItem4.Location = new System.Drawing.Point(921, 430);
-            this.layoutControlItem4.Name = "layoutControlItem4";
-            this.layoutControlItem4.Size = new System.Drawing.Size(147, 36);
-            this.layoutControlItem4.TextSize = new System.Drawing.Size(0, 0);
-            this.layoutControlItem4.TextVisible = false;
-            // 
-            // layoutControlItem5
-            // 
-            this.layoutControlItem5.Control = this.simpleButton_Exit;
-            this.layoutControlItem5.Location = new System.Drawing.Point(1080, 430);
-            this.layoutControlItem5.Name = "layoutControlItem5";
-            this.layoutControlItem5.Size = new System.Drawing.Size(166, 36);
-            this.layoutControlItem5.TextSize = new System.Drawing.Size(0, 0);
-            this.layoutControlItem5.TextVisible = false;
-            // 
-            // emptySpaceItem1
-            // 
-            this.emptySpaceItem1.AllowHotTrack = false;
-            this.emptySpaceItem1.Location = new System.Drawing.Point(382, 430);
-            this.emptySpaceItem1.Name = "emptySpaceItem1";
-            this.emptySpaceItem1.Size = new System.Drawing.Size(539, 36);
-            this.emptySpaceItem1.TextSize = new System.Drawing.Size(0, 0);
-            // 
-            // emptySpaceItem2
-            // 
-            this.emptySpaceItem2.AllowHotTrack = false;
-            this.emptySpaceItem2.Location = new System.Drawing.Point(1068, 430);
-            this.emptySpaceItem2.Name = "emptySpaceItem2";
-            this.emptySpaceItem2.Size = new System.Drawing.Size(12, 36);
-            this.emptySpaceItem2.TextSize = new System.Drawing.Size(0, 0);
-            // 
-            // layoutControlItem6
-            // 
-            this.layoutControlItem6.Control = this.hyperlinkLabelControl_Project;
-            this.layoutControlItem6.Location = new System.Drawing.Point(0, 430);
-            this.layoutControlItem6.Name = "layoutControlItem6";
-            this.layoutControlItem6.Size = new System.Drawing.Size(382, 36);
-            this.layoutControlItem6.TextSize = new System.Drawing.Size(0, 0);
-            this.layoutControlItem6.TextVisible = false;
-           
-            // 
-            // MainFrom
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
+            //
+            // menuStripMain
+            //
+            this.menuStripMain.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuLanguage});
+            this.menuStripMain.Location = new System.Drawing.Point(0, 0);
+            this.menuStripMain.Name = "menuStripMain";
+            this.menuStripMain.Size = new System.Drawing.Size(920, 24);
+            this.menuStripMain.TabIndex = 0;
+            this.menuStripMain.Text = "menuStripMain";
+            //
+            // menuLanguage
+            //
+            this.menuLanguage.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuLanguageEnglish,
+            this.menuLanguageChinese});
+            this.menuLanguage.Name = "menuLanguage";
+            this.menuLanguage.Size = new System.Drawing.Size(71, 20);
+            this.menuLanguage.Text = "Language";
+            //
+            // menuLanguageEnglish
+            //
+            this.menuLanguageEnglish.Name = "menuLanguageEnglish";
+            this.menuLanguageEnglish.Size = new System.Drawing.Size(180, 22);
+            this.menuLanguageEnglish.Text = "English";
+            this.menuLanguageEnglish.Click += new System.EventHandler(this.menuLanguageEnglish_Click);
+            //
+            // menuLanguageChinese
+            //
+            this.menuLanguageChinese.Name = "menuLanguageChinese";
+            this.menuLanguageChinese.Size = new System.Drawing.Size(180, 22);
+            this.menuLanguageChinese.Text = "中文";
+            this.menuLanguageChinese.Click += new System.EventHandler(this.menuLanguageChinese_Click);
+            //
+            // tableLayoutMain
+            //
+            this.tableLayoutMain.ColumnCount = 3;
+            this.tableLayoutMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.tableLayoutMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.tableLayoutMain.Controls.Add(this.labelInputFile, 0, 0);
+            this.tableLayoutMain.Controls.Add(this.textBoxInputFile, 1, 0);
+            this.tableLayoutMain.Controls.Add(this.buttonBrowseInput, 2, 0);
+            this.tableLayoutMain.Controls.Add(this.labelOutputDirectory, 0, 1);
+            this.tableLayoutMain.Controls.Add(this.textBoxOutputDirectory, 1, 1);
+            this.tableLayoutMain.Controls.Add(this.buttonBrowseOutput, 2, 1);
+            this.tableLayoutMain.Controls.Add(this.groupBoxLog, 0, 2);
+            this.tableLayoutMain.Controls.Add(this.panelFooter, 0, 3);
+            this.tableLayoutMain.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutMain.Location = new System.Drawing.Point(0, 24);
+            this.tableLayoutMain.Name = "tableLayoutMain";
+            this.tableLayoutMain.Padding = new System.Windows.Forms.Padding(12, 10, 12, 10);
+            this.tableLayoutMain.RowCount = 4;
+            this.tableLayoutMain.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tableLayoutMain.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tableLayoutMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutMain.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tableLayoutMain.Size = new System.Drawing.Size(920, 516);
+            this.tableLayoutMain.TabIndex = 1;
+            this.tableLayoutMain.SetColumnSpan(this.groupBoxLog, 3);
+            this.tableLayoutMain.SetColumnSpan(this.panelFooter, 3);
+            //
+            // labelInputFile
+            //
+            this.labelInputFile.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.labelInputFile.AutoSize = true;
+            this.labelInputFile.Location = new System.Drawing.Point(15, 18);
+            this.labelInputFile.Margin = new System.Windows.Forms.Padding(3, 8, 8, 8);
+            this.labelInputFile.Name = "labelInputFile";
+            this.labelInputFile.Size = new System.Drawing.Size(61, 15);
+            this.labelInputFile.TabIndex = 0;
+            this.labelInputFile.Text = "Input File:";
+            //
+            // textBoxInputFile
+            //
+            this.textBoxInputFile.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.textBoxInputFile.Location = new System.Drawing.Point(120, 15);
+            this.textBoxInputFile.Margin = new System.Windows.Forms.Padding(3, 8, 8, 8);
+            this.textBoxInputFile.Name = "textBoxInputFile";
+            this.textBoxInputFile.Size = new System.Drawing.Size(680, 23);
+            this.textBoxInputFile.TabIndex = 1;
+            this.textBoxInputFile.TextChanged += new System.EventHandler(this.textBoxInputFile_TextChanged);
+            //
+            // buttonBrowseInput
+            //
+            this.buttonBrowseInput.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.buttonBrowseInput.AutoSize = true;
+            this.buttonBrowseInput.Location = new System.Drawing.Point(811, 13);
+            this.buttonBrowseInput.Margin = new System.Windows.Forms.Padding(3, 6, 3, 6);
+            this.buttonBrowseInput.Name = "buttonBrowseInput";
+            this.buttonBrowseInput.Size = new System.Drawing.Size(94, 27);
+            this.buttonBrowseInput.TabIndex = 2;
+            this.buttonBrowseInput.Text = "Browse...";
+            this.buttonBrowseInput.UseVisualStyleBackColor = true;
+            this.buttonBrowseInput.Click += new System.EventHandler(this.buttonBrowseInput_Click);
+            //
+            // labelOutputDirectory
+            //
+            this.labelOutputDirectory.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.labelOutputDirectory.AutoSize = true;
+            this.labelOutputDirectory.Location = new System.Drawing.Point(15, 56);
+            this.labelOutputDirectory.Margin = new System.Windows.Forms.Padding(3, 8, 8, 8);
+            this.labelOutputDirectory.Name = "labelOutputDirectory";
+            this.labelOutputDirectory.Size = new System.Drawing.Size(99, 15);
+            this.labelOutputDirectory.TabIndex = 3;
+            this.labelOutputDirectory.Text = "Output Directory:";
+            //
+            // textBoxOutputDirectory
+            //
+            this.textBoxOutputDirectory.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.textBoxOutputDirectory.Location = new System.Drawing.Point(120, 53);
+            this.textBoxOutputDirectory.Margin = new System.Windows.Forms.Padding(3, 8, 8, 8);
+            this.textBoxOutputDirectory.Name = "textBoxOutputDirectory";
+            this.textBoxOutputDirectory.Size = new System.Drawing.Size(680, 23);
+            this.textBoxOutputDirectory.TabIndex = 4;
+            this.textBoxOutputDirectory.TextChanged += new System.EventHandler(this.textBoxOutputDirectory_TextChanged);
+            //
+            // buttonBrowseOutput
+            //
+            this.buttonBrowseOutput.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.buttonBrowseOutput.AutoSize = true;
+            this.buttonBrowseOutput.Location = new System.Drawing.Point(811, 51);
+            this.buttonBrowseOutput.Margin = new System.Windows.Forms.Padding(3, 6, 3, 6);
+            this.buttonBrowseOutput.Name = "buttonBrowseOutput";
+            this.buttonBrowseOutput.Size = new System.Drawing.Size(94, 27);
+            this.buttonBrowseOutput.TabIndex = 5;
+            this.buttonBrowseOutput.Text = "Browse...";
+            this.buttonBrowseOutput.UseVisualStyleBackColor = true;
+            this.buttonBrowseOutput.Click += new System.EventHandler(this.buttonBrowseOutput_Click);
+            //
+            // groupBoxLog
+            //
+            this.groupBoxLog.Controls.Add(this.textBoxLog);
+            this.groupBoxLog.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.groupBoxLog.Location = new System.Drawing.Point(15, 89);
+            this.groupBoxLog.Margin = new System.Windows.Forms.Padding(3, 8, 3, 8);
+            this.groupBoxLog.Name = "groupBoxLog";
+            this.groupBoxLog.Padding = new System.Windows.Forms.Padding(8);
+            this.groupBoxLog.Size = new System.Drawing.Size(890, 365);
+            this.groupBoxLog.TabIndex = 6;
+            this.groupBoxLog.TabStop = false;
+            this.groupBoxLog.Text = "Log";
+            //
+            // textBoxLog
+            //
+            this.textBoxLog.BackColor = System.Drawing.SystemColors.Window;
+            this.textBoxLog.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textBoxLog.Location = new System.Drawing.Point(8, 24);
+            this.textBoxLog.Multiline = true;
+            this.textBoxLog.Name = "textBoxLog";
+            this.textBoxLog.ReadOnly = true;
+            this.textBoxLog.ScrollBars = System.Windows.Forms.ScrollBars.Both;
+            this.textBoxLog.Size = new System.Drawing.Size(874, 333);
+            this.textBoxLog.TabIndex = 0;
+            this.textBoxLog.WordWrap = false;
+            //
+            // panelFooter
+            //
+            this.panelFooter.Controls.Add(this.linkLabelProject);
+            this.panelFooter.Controls.Add(this.buttonGenerate);
+            this.panelFooter.Controls.Add(this.buttonExit);
+            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelFooter.Location = new System.Drawing.Point(15, 465);
+            this.panelFooter.Name = "panelFooter";
+            this.panelFooter.Size = new System.Drawing.Size(890, 38);
+            this.panelFooter.TabIndex = 7;
+            //
+            // linkLabelProject
+            //
+            this.linkLabelProject.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.linkLabelProject.AutoSize = true;
+            this.linkLabelProject.Location = new System.Drawing.Point(0, 12);
+            this.linkLabelProject.Name = "linkLabelProject";
+            this.linkLabelProject.Size = new System.Drawing.Size(246, 15);
+            this.linkLabelProject.TabIndex = 0;
+            this.linkLabelProject.TabStop = true;
+            this.linkLabelProject.Text = "https://github.com/bodong1987/AHeadLib.Net";
+            this.linkLabelProject.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabelProject_LinkClicked);
+            //
+            // buttonGenerate
+            //
+            this.buttonGenerate.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonGenerate.Enabled = false;
+            this.buttonGenerate.Location = new System.Drawing.Point(684, 5);
+            this.buttonGenerate.Name = "buttonGenerate";
+            this.buttonGenerate.Size = new System.Drawing.Size(100, 28);
+            this.buttonGenerate.TabIndex = 1;
+            this.buttonGenerate.Text = "Generate";
+            this.buttonGenerate.UseVisualStyleBackColor = true;
+            this.buttonGenerate.Click += new System.EventHandler(this.buttonGenerate_Click);
+            //
+            // buttonExit
+            //
+            this.buttonExit.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonExit.Location = new System.Drawing.Point(790, 5);
+            this.buttonExit.Name = "buttonExit";
+            this.buttonExit.Size = new System.Drawing.Size(100, 28);
+            this.buttonExit.TabIndex = 2;
+            this.buttonExit.Text = "Exit";
+            this.buttonExit.UseVisualStyleBackColor = true;
+            this.buttonExit.Click += new System.EventHandler(this.buttonExit_Click);
+            //
+            // MainForm
+            //
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1266, 486);
-            this.Controls.Add(this.layoutControl1);
-            this.IconOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("MainFrom.IconOptions.SvgImage")));
-            this.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
-            this.Name = "MainFrom";
-            this.Text = "AHeadLib.Net v1.0.0.0";
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControl1)).EndInit();
-            this.layoutControl1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.memoEdit_Log.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.buttonEdit_OutputDirectory.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.buttonEdit_InputFile.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Root)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem5)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem6)).EndInit();
+            this.ClientSize = new System.Drawing.Size(920, 540);
+            this.Controls.Add(this.tableLayoutMain);
+            this.Controls.Add(this.menuStripMain);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.MainMenuStrip = this.menuStripMain;
+            this.MinimumSize = new System.Drawing.Size(760, 460);
+            this.Name = "MainForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "AHeadLib.Net v1.3.0.0";
+            this.menuStripMain.ResumeLayout(false);
+            this.menuStripMain.PerformLayout();
+            this.tableLayoutMain.ResumeLayout(false);
+            this.tableLayoutMain.PerformLayout();
+            this.groupBoxLog.ResumeLayout(false);
+            this.groupBoxLog.PerformLayout();
+            this.panelFooter.ResumeLayout(false);
+            this.panelFooter.PerformLayout();
             this.ResumeLayout(false);
-
+            this.PerformLayout();
         }
 
         #endregion
 
-        private DevExpress.XtraLayout.LayoutControl layoutControl1;
-        private DevExpress.XtraEditors.ButtonEdit buttonEdit_OutputDirectory;
-        private DevExpress.XtraEditors.ButtonEdit buttonEdit_InputFile;
-        private DevExpress.XtraLayout.LayoutControlGroup Root;
-        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem1;
-        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem2;
-        private DevExpress.XtraEditors.SimpleButton simpleButton_Exit;
-        private DevExpress.XtraEditors.SimpleButton simpleButton_Generate;
-        private DevExpress.XtraEditors.MemoEdit memoEdit_Log;
-        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem3;
-        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem4;
-        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem5;
-        private DevExpress.XtraLayout.EmptySpaceItem emptySpaceItem1;
-        private DevExpress.XtraLayout.EmptySpaceItem emptySpaceItem2;
-        private DevExpress.XtraEditors.HyperlinkLabelControl hyperlinkLabelControl_Project;
-        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem6;
+        private System.Windows.Forms.MenuStrip menuStripMain;
+        private System.Windows.Forms.ToolStripMenuItem menuLanguage;
+        private System.Windows.Forms.ToolStripMenuItem menuLanguageEnglish;
+        private System.Windows.Forms.ToolStripMenuItem menuLanguageChinese;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutMain;
+        private System.Windows.Forms.Label labelInputFile;
+        private System.Windows.Forms.TextBox textBoxInputFile;
+        private System.Windows.Forms.Button buttonBrowseInput;
+        private System.Windows.Forms.Label labelOutputDirectory;
+        private System.Windows.Forms.TextBox textBoxOutputDirectory;
+        private System.Windows.Forms.Button buttonBrowseOutput;
+        private System.Windows.Forms.GroupBox groupBoxLog;
+        private System.Windows.Forms.TextBox textBoxLog;
+        private System.Windows.Forms.Panel panelFooter;
+        private System.Windows.Forms.LinkLabel linkLabelProject;
+        private System.Windows.Forms.Button buttonGenerate;
+        private System.Windows.Forms.Button buttonExit;
     }
 }
-

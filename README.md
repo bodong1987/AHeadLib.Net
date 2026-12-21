@@ -8,11 +8,13 @@ C#版本的AHeadLib，解决了之前的很多爱好者提供的C++版本的不�
 此版本同时支持x86和x64，生成的C++项目也同时支持对x86和x64的dll的伪装，选择对应的编译配置即可。  
 
 # Overview 概览
-This project is based on .NET Framework 4.7.2 and DevExpress v22.1.4. If you want to use it, you can directly download the compressed package below [Release](https://github.com/bodong1987/AHeadLib.Net/releases). To compile you need to install DevExpress.  
+This project is based on .NET Framework 4.7.2 and standard WinForms. If you want to use it, you can directly download the compressed package below [Release](https://github.com/bodong1987/AHeadLib.Net/releases). Compiling no longer requires DevExpress.  
+The UI supports English and Chinese. On first launch it follows the current system UI language, and falls back to English. You can switch language at runtime from the Language menu.
 
 ---  
   
-此项目基于.NET Framework 4.7.2和DevExpress v22.1.4。如果想使用可以直接下载[Release](https://github.com/bodong1987/AHeadLib.Net/releases)下面的压缩包。要编译，您需要安装 DevExpress。  
+此项目基于.NET Framework 4.7.2和标准 WinForms。如果想使用可以直接下载[Release](https://github.com/bodong1987/AHeadLib.Net/releases)下面的压缩包。编译不再需要安装 DevExpress。  
+界面支持中英双语。首次启动会根据当前系统界面语言选择，无法识别时默认英文。可在运行时通过 Language / 语言 菜单实时切换。  
 
 **Note that this tool only supports exporting pure C interfaces. Some complex symbols such as C++ symbols are not supported for export. So there is a possibility that the new dll lacks necessary symbols. If your dll is a dll with only pure C API, such as winmm.dll, you can use it freely without any problem.**  
 
@@ -103,4 +105,3 @@ Configuration rules :
 ;signature  : 2B 3C 4F 33
 ;newBytes   : 1B 2F 3E 23
 ```
-

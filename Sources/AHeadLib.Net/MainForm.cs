@@ -1,34 +1,34 @@
-﻿using DevExpress.XtraEditors;
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using Microsoft.CodeAnalysis.CSharp;
 using System.Reflection;
-using Microsoft.WindowsAPICodePack.Dialogs;
-
-// ReSharper disable InvertIf
 
 namespace AHeadLib.Net
 {
-    public partial class MainFrom : XtraForm
+    public partial class MainForm : Form
     {
-        public MainFrom()
+        private const string ProjectUrl = "https://github.com/bodong1987/AHeadLib.Net";
+        private string _fileVersion = "1.3.0.0";
+
+        public MainForm()
         {
             InitializeComponent();
+            LoadApplicationIcon();
+            ApplyLanguage();
+            LocalizationManager.LanguageChanged += LocalizationManager_LanguageChanged;
 
 #if DEBUG
-            // for test only...
-            // ReSharper disable once StringLiteralTypo
-            buttonEdit_InputFile.Text = @"C:\Windows\System32\winmm.dll";
-            buttonEdit_OutputDirectory.Text = @"E:\Desktop\New Folder";
+            textBoxInputFile.Text = @"C:\Windows\System32\winmm.dll";
+            textBoxOutputDirectory.Text = Path.Combine(Path.GetTempPath(), "AHeadLib.Net");
 
             try
             {
-                if (!Directory.Exists(buttonEdit_OutputDirectory.Text))
+                if (!Directory.Exists(textBoxOutputDirectory.Text))
                 {
-                    Directory.CreateDirectory(buttonEdit_OutputDirectory.Text);
+                    Directory.CreateDirectory(textBoxOutputDirectory.Text);
                 }
             }
             catch
@@ -36,120 +36,225 @@ namespace AHeadLib.Net
                 // ignored
             }
 #endif
-            var filePath = Assembly.GetExecutingAssembly().Location;
+            try
+            {
+                var filePath = Assembly.GetExecutingAssembly().Location;
+                var fileVersionInfo = FileVersionInfo.GetVersionInfo(filePath);
+                if (!string.IsNullOrEmpty(fileVersionInfo.FileVersion))
+                {
+                    _fileVersion = fileVersionInfo.FileVersion;
+                }
+            }
+            catch
+            {
+                // ignored
+            }
 
-            var fileVersionInfo = FileVersionInfo.GetVersionInfo(filePath);
-
-            // ReSharper disable once VirtualMemberCallInConstructor
-            Text = $@"AHeadLib.Net v{fileVersionInfo.FileVersion}";
+            UpdateWindowTitle();
+            RefreshGenerateButtonState();
         }
 
-        private void buttonEdit_InputFile_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            var dlg = new CommonOpenFileDialog();
-            dlg.Title = "Select your dll file";
-            dlg.IsFolderPicker = false;
-            dlg.EnsureFileExists = true;
-            dlg.EnsurePathExists = true;
-            dlg.EnsureValidNames = true;
-            dlg.Multiselect = false;
+            LocalizationManager.LanguageChanged -= LocalizationManager_LanguageChanged;
+            base.OnFormClosed(e);
+        }
 
-            if (dlg.ShowDialog() == CommonFileDialogResult.Ok)
+        private void LoadApplicationIcon()
+        {
+            try
             {
-                buttonEdit_InputFile.Text = dlg.FileName;    
+                var icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+                if (icon != null)
+                {
+                    Icon = icon;
+                }
+            }
+            catch
+            {
+                // ignored
             }
         }
 
-        private void buttonEdit_OutputDirectory_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+        private void LocalizationManager_LanguageChanged(object sender, EventArgs e)
         {
-            var dlg = new CommonOpenFileDialog();
-            dlg.Title = "Select your export folder";
-            dlg.IsFolderPicker = true;
-            dlg.EnsureFileExists = true;
-            dlg.EnsurePathExists = true;
-            dlg.EnsureValidNames = true;
-            dlg.Multiselect = false;
+            ApplyLanguage();
+        }
 
-            if (dlg.ShowDialog() == CommonFileDialogResult.Ok)
+        private void ApplyLanguage()
+        {
+            menuLanguage.Text = LocalizationManager.T("MenuLanguage");
+            menuLanguageEnglish.Text = LocalizationManager.T("LanguageEnglish");
+            menuLanguageChinese.Text = LocalizationManager.T("LanguageChinese");
+            menuLanguageEnglish.Checked = LocalizationManager.CurrentLanguageCode == LocalizationManager.EnglishCode;
+            menuLanguageChinese.Checked = LocalizationManager.CurrentLanguageCode == LocalizationManager.ChineseCode;
+
+            labelInputFile.Text = LocalizationManager.T("InputFile");
+            labelOutputDirectory.Text = LocalizationManager.T("OutputDirectory");
+            buttonBrowseInput.Text = LocalizationManager.T("Browse");
+            buttonBrowseOutput.Text = LocalizationManager.T("Browse");
+            groupBoxLog.Text = LocalizationManager.T("Log");
+            buttonGenerate.Text = LocalizationManager.T("Generate");
+            buttonExit.Text = LocalizationManager.T("Exit");
+            UpdateWindowTitle();
+        }
+
+        private void UpdateWindowTitle()
+        {
+            Text = LocalizationManager.T("WindowTitleFormat", _fileVersion);
+        }
+
+        private void menuLanguageEnglish_Click(object sender, EventArgs e)
+        {
+            LocalizationManager.SetLanguage(LocalizationManager.EnglishCode);
+        }
+
+        private void menuLanguageChinese_Click(object sender, EventArgs e)
+        {
+            LocalizationManager.SetLanguage(LocalizationManager.ChineseCode);
+        }
+
+        private void buttonBrowseInput_Click(object sender, EventArgs e)
+        {
+            using (var dlg = new OpenFileDialog())
             {
-                buttonEdit_OutputDirectory.Text = dlg.FileName;    
+                dlg.Title = LocalizationManager.T("SelectDllTitle");
+                dlg.Filter = LocalizationManager.T("DllFilter");
+                dlg.CheckFileExists = true;
+                dlg.CheckPathExists = true;
+                dlg.Multiselect = false;
+
+                if (!string.IsNullOrEmpty(textBoxInputFile.Text))
+                {
+                    try
+                    {
+                        dlg.InitialDirectory = Path.GetDirectoryName(textBoxInputFile.Text);
+                        dlg.FileName = Path.GetFileName(textBoxInputFile.Text);
+                    }
+                    catch
+                    {
+                        // ignored
+                    }
+                }
+
+                if (dlg.ShowDialog(this) == DialogResult.OK)
+                {
+                    textBoxInputFile.Text = dlg.FileName;
+                }
+            }
+        }
+
+        private void buttonBrowseOutput_Click(object sender, EventArgs e)
+        {
+            using (var dlg = new FolderBrowserDialog())
+            {
+                dlg.Description = LocalizationManager.T("SelectFolderTitle");
+                dlg.ShowNewFolderButton = true;
+
+                if (!string.IsNullOrEmpty(textBoxOutputDirectory.Text) && Directory.Exists(textBoxOutputDirectory.Text))
+                {
+                    dlg.SelectedPath = textBoxOutputDirectory.Text;
+                }
+
+                if (dlg.ShowDialog(this) == DialogResult.OK)
+                {
+                    textBoxOutputDirectory.Text = dlg.SelectedPath;
+                }
             }
         }
 
         private void RefreshGenerateButtonState()
         {
-            simpleButton_Generate.Enabled = 
-                !string.IsNullOrEmpty(buttonEdit_InputFile.Text) && File.Exists(buttonEdit_InputFile.Text) &&
-                !string.IsNullOrEmpty(buttonEdit_OutputDirectory.Text) && Directory.Exists(buttonEdit_OutputDirectory.Text);
+            buttonGenerate.Enabled =
+                !string.IsNullOrEmpty(textBoxInputFile.Text) && File.Exists(textBoxInputFile.Text) &&
+                !string.IsNullOrEmpty(textBoxOutputDirectory.Text) && Directory.Exists(textBoxOutputDirectory.Text);
         }
 
-        private void simpleButton_Generate_Click(object sender, EventArgs e)
+        private void buttonGenerate_Click(object sender, EventArgs e)
         {
-            if(!File.Exists(buttonEdit_InputFile.Text))
+            if (!File.Exists(textBoxInputFile.Text))
             {
-                XtraMessageBox.Show("Input file is not exists.");
+                ShowError(LocalizationManager.T("InputFileMissing"));
                 return;
             }
 
-            if(!Directory.Exists(buttonEdit_OutputDirectory.Text))
+            if (!Directory.Exists(textBoxOutputDirectory.Text))
             {
-                XtraMessageBox.Show("Output Directory is not exists.");
+                ShowError(LocalizationManager.T("OutputDirectoryMissing"));
                 return;
             }
 
-            var exportNames = DllExportInfo.ReadFromFile(buttonEdit_InputFile.Text);
-
-            if(exportNames == null)
+            try
             {
-                XtraMessageBox.Show("Failed get export table.");
-                return;
-            }
+                var exportNames = DllExportInfo.ReadFromFile(textBoxInputFile.Text);
 
-            var names = exportNames.ToList();
-            names.RemoveAll(x =>
-            {
-                if (!SyntaxFacts.IsValidIdentifier(x) || x.Contains("@"))
+                if (exportNames == null)
                 {
-                    Log($"Skip symbol:{x}");
-
-                    return true;
+                    ShowError(LocalizationManager.T("FailedGetExportTable"));
+                    return;
                 }
 
-                return false;
-            });
+                var names = exportNames.ToList();
+                names.RemoveAll(x =>
+                {
+                    if (string.IsNullOrEmpty(x) || !SyntaxFacts.IsValidIdentifier(x) || x.Contains("@"))
+                    {
+                        Log(LocalizationManager.T("SkipSymbol", x ?? string.Empty));
+                        return true;
+                    }
 
-            exportNames = names;
+                    return false;
+                });
 
-            var generator = new VsProjectGenerator(buttonEdit_OutputDirectory.Text, Path.GetFileName(buttonEdit_InputFile.Text), exportNames);
+                Log(LocalizationManager.T("ExportCount", names.Count));
 
-            generator.Write();
+                var generator = new VsProjectGenerator(textBoxOutputDirectory.Text, Path.GetFileName(textBoxInputFile.Text), names);
+                generator.Write();
 
-            Log("Write Finished.");
+                Log(LocalizationManager.T("WriteFinished"));
+            }
+            catch (Exception ex)
+            {
+                Log(LocalizationManager.T("GenerateFailed", ex.Message));
+                ShowError(LocalizationManager.T("GenerateFailed", ex.Message));
+            }
         }
 
-        private void buttonEdit_InputFile_EditValueChanged(object sender, EventArgs e)
+        private void textBoxInputFile_TextChanged(object sender, EventArgs e)
         {
             RefreshGenerateButtonState();
         }
 
-        private void buttonEdit_OutputDirectory_EditValueChanged(object sender, EventArgs e)
+        private void textBoxOutputDirectory_TextChanged(object sender, EventArgs e)
         {
             RefreshGenerateButtonState();
         }
 
         private void Log(string message)
         {
-            memoEdit_Log.AppendText(message + Environment.NewLine);  
+            textBoxLog.AppendText(message + Environment.NewLine);
         }
 
-        private void simpleButton_Exit_Click(object sender, EventArgs e)
+        private void ShowError(string message)
+        {
+            MessageBox.Show(this, message, LocalizationManager.T("ErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        private void buttonExit_Click(object sender, EventArgs e)
         {
             Close();
         }
 
-        private void hyperlinkLabelControl_Project_HyperlinkClick(object sender, DevExpress.Utils.HyperlinkClickEventArgs e)
+        private void linkLabelProject_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            Process.Start("https://github.com/bodong1987/AHeadLib.Net");
+            try
+            {
+                Process.Start(ProjectUrl);
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
+            }
         }
     }
 }
